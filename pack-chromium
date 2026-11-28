@@ -1,7 +1,7 @@
 #!/bin/sh
 FILES=(./Libredact.crx ./Libredact.pem ../Libredact.crx ../Libredact.pem)
 for file in "${FILES[@]}"; do
-  [[ -f "$file" ]] && rm "$file"
+  [[ -f "$file" ]] && [[ ! -h "$file" ]] && rm "$file"
 done
 
 if chromium --pack-extension="${PWD}"; then
