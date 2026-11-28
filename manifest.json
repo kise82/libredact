@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Libredact",
+  "version": "1.0.0",
+  "description": "Redact (redirect) social media access to FOSS front-ends",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

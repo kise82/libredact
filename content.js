@@ -1,19 +1,6 @@
-// ==UserScript==
-// @name        Libredact
-// @author      kise82
-// @description Redact (redirect) social media access to FOSS front-ends
-// @version     1.0.2
-//
-// @grant       none
-// @run-at      document-start
-//
-// @match       *://*.x.com/*
-// @match       *://*.reddit.com/*
-// ==/UserScript==
-
 // Front-end instances
 const MAPPING = {
-  'x.com': 'nitter.meowing.monster',
+  'x.com': 'ruf.st',
   'reddit.com': 'redlib.catsarch.com',
 };
 
@@ -35,5 +22,3 @@ const MAPPING = {
   
   window.location.replace(window.location.href.replace(window.location.hostname, replacement));
 })();
-
-
