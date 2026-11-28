@@ -9,7 +9,7 @@
         "*://*.x.com/*",
         "*://*.reddit.com/*"
       ],
-      "js": ["content.js"],
+      "js": ["redirect.js"],
       "run_at": "document_start"
     }
   ]
