@@ -1,6 +1,6 @@
 // Front-end instances
 const MAPPING = {
-  'x.com': 'ruf.st',
+  'x.com': 'nitter.catsarch.com',
   'reddit.com': 'redlib.catsarch.com',
 };
 
