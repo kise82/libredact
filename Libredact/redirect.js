@@ -8,23 +8,22 @@ const MAPPING = {
 (() => {
   'use strict';
 
-  const [old, repl] = ((hostname) => {
+  const url = new URL(window.location.href);
+  let new_hostname = ((hostname) => {
     for (const old of Object.keys(MAPPING)) {
-      if (hostname.endsWith(old)) {
-        const repl = MAPPING[old];
-        if (hostname.length == old.length) {
-          return [old, repl];
-          } else if (hostname.at(-(old.length + 1)) == '.') {
-          return ['.' + old, '.' + repl];
-        }
+      if (hostname.endsWith(old) && (hostname.length == old.length || hostname.at(-(old.length + 1)) == '.')) {
+        return hostname.slice(0, -old.length) + MAPPING[old];
       }
     }
-    return [null, null];
-  })(window.location.hostname);
+    return null;
+  })(url.hostname);
 
-  if (repl == null) {
+  if (new_hostname == null) {
     return;
+  } else if (new_hostname.startsWith('www.')) {
+    new_hostname = new_hostname.substr(4);
   }
 
-  window.location.replace(window.location.href.replace(old, repl));
+  url.hostname = new_hostname;
+  window.location.replace(url.toString());
 })();
