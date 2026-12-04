@@ -2,25 +2,29 @@
 const MAPPING = {
   'x.com': 'nitter.catsarch.com',
   'reddit.com': 'redlib.catsarch.com',
+  'fandom.com': 'breezewiki.com',
 };
 
 (() => {
   'use strict';
 
-  const url = new URL(window.location.href);
-  const replacement = ((hostname) => {
+  const [old, repl] = ((hostname) => {
     for (const old of Object.keys(MAPPING)) {
-      if (hostname.endsWith(old) && (hostname.length == old.length || hostname.at(-(old.length + 1)) == '.')) {
-        return MAPPING[old];
+      if (hostname.endsWith(old)) {
+        const repl = MAPPING[old];
+        if (hostname.length == old.length) {
+          return [old, repl];
+          } else if (hostname.at(-(old.length + 1)) == '.') {
+          return ['.' + old, '.' + repl];
+        }
       }
     }
-    return null;
-  })(url.hostname);
+    return [null, null];
+  })(window.location.hostname);
 
-  if (replacement == null) {
+  if (repl == null) {
     return;
   }
 
-  url.hostname = replacement;
-  window.location.replace(url.toString());
+  window.location.replace(window.location.href.replace(old, repl));
 })();

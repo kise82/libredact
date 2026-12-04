@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Libredact",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Redact (redirect) social media access to FOSS front-ends",
   "content_scripts": [
     {
       "matches": [
         "*://*.x.com/*",
-        "*://*.reddit.com/*"
+        "*://*.reddit.com/*",
+        "*://*.fandom.com/*"
       ],
       "js": ["redirect.js"],
       "run_at": "document_start"
